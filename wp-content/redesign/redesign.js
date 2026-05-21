@@ -14,7 +14,11 @@
   /* ---------- Build base path (works from / and from /subpage/) ---------- */
   function basePath() {
     var path = window.location.pathname.replace(/\/index\.html$/, '/');
-    var depth = path.split('/').filter(Boolean).length;
+    var segments = path.split('/').filter(Boolean);
+    if (window.location.hostname.match(/\.github\.io$/i) && segments.length > 0) {
+      segments.shift();
+    }
+    var depth = segments.length;
     if (depth <= 0) return '';
     return '../'.repeat(depth);
   }
